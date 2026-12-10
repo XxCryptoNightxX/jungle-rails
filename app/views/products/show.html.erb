@@ -1,23 +1,17 @@
-<section class="products-show">
-  <header class="page-header">
-    <h1><%= link_to @product.category.name, @product.category %> &raquo; <%= @product.name %></h1>
-  </header>
-
-  <article class="product-detail">
-    <%= image_tag @product.image.url, class: 'main-img' %>
-    <div>
-      <h1><%= @product.name %></h1>
-      <p><%= @product.description %></p>
-      <div class="quantity">
-        <span><%= @product.quantity %> in stock at </span>
-        <span><%= @product.price %></span>
-      </div>
-      <div class="price">          
-        <%= button_to add_item_cart_path(product_id: @product.id), class: 'btn' , method: :post do %>
-          <%= fa_icon "shopping-cart", text: 'Add' %>
-        <% end %>          
-      </div>
-    </div>
-  </article>
-
-</section>
+<p><%= link_to "Back to shop", root_path %></p>
+<article class="product-detail">
+  <% if @product.image.present? %>
+    <%= image_tag catalog_image_path(@product.image), alt: @product.name %>
+  <% end %>
+  <div>
+    <h1><%= @product.name %></h1>
+    <p><%= @product.description %></p>
+    <p><strong><%= cad(@product.price_cents) %></strong></p>
+    <% if @product.quantity.positive? %>
+      <p><%= @product.quantity %> available</p>
+      <%= button_to "Add to cart", add_item_cart_path, params: { product_id: @product.id } %>
+    <% else %>
+      <p>Sold out</p>
+    <% end %>
+  </div>
+</article>

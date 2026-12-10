@@ -1,0 +1,9 @@
+<h1>Create account</h1>
+<%= render "shared/errors", record: @user %>
+<%= form_with model: @user, url: account_path, class: "stack" do |form| %>
+  <%= form.label :email %>
+  <%= form.email_field :email, autocomplete: "email", required: true %>
+  <%= form.label :password, "Password (at least 12 characters)" %>
+  <%= form.password_field :password, autocomplete: "new-password", minlength: 12, maxlength: 128, required: true %>
+  <%= form.submit "Create account" %>
+<% end %>

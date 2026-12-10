@@ -1,0 +1,13 @@
+<%= render "shared/errors", record: product %>
+<%= form_with model: [:admin, product], class: "stack" do |form| %>
+  <%= form.label :name %><%= form.text_field :name, required: true %>
+  <%= form.label :description %><%= form.text_area :description, required: true %>
+  <%= form.label :category_id, "Category" %>
+  <%= form.collection_select :category_id, Category.order(:name), :id, :name, { prompt: "Choose a category" }, required: true %>
+  <%= form.label :price_cents, "Price in Canadian cents" %><%= form.number_field :price_cents, min: 0, required: true %>
+  <%= form.label :quantity, "Stock quantity" %><%= form.number_field :quantity, min: 0, required: true %>
+  <%= form.label :image, "Catalog image" %>
+  <%= form.select :image, Dir.children(Rails.root.join("db", "seed_assets")).grep(Product::IMAGE_NAME).sort, include_blank: "No image" %>
+  <% if product.persisted? %><label><%= form.check_box :archived %> Archived</label><% end %>
+  <%= form.submit "Save product" %>
+<% end %>

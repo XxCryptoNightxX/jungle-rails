@@ -1,0 +1,18 @@
+<h1>Categories</h1>
+<%= render "shared/errors", record: @new_category %>
+<%= form_with model: [:admin, @new_category], class: "inline-form" do |form| %>
+  <%= form.label :name, "New category" %>
+  <%= form.text_field :name, required: true %>
+  <%= form.submit "Add category" %>
+<% end %>
+<ul class="rows">
+  <% @categories.each do |category| %>
+    <li>
+      <%= form_with model: [:admin, category], class: "inline-form", namespace: "category_#{category.id}" do |form| %>
+        <%= form.label :name, "Category name" %>
+        <%= form.text_field :name, required: true %>
+        <%= form.submit "Save category" %>
+      <% end %>
+    </li>
+  <% end %>
+</ul>

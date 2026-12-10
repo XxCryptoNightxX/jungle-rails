@@ -1,0 +1,29 @@
+:root { color-scheme: light; font: 1rem/1.5 system-ui, sans-serif; color: #183125; background: #f7f8f1; }
+body { margin: 0; }
+a { color: #116344; text-underline-offset: .2em; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #a65c06; outline-offset: 3px; }
+.shell { max-width: 1050px; margin: 0 auto; padding: 0 24px 45px; }
+.site-header { background: #153d30; }
+.nav { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 15px; padding-bottom: 15px; }
+.nav a { color: #fff; }
+.nav .brand { margin-right: auto; font-size: 1.35rem; font-weight: 750; text-decoration: none; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.12; }
+h2 { font-size: 1.2rem; margin: 0; }
+button, input[type=submit] { border: 1px solid transparent; border-radius: 6px; padding: .55em .9em; color: #fff; background: #146345; font: inherit; cursor: pointer; }
+.nav button { background: #153d30; border-color: #b1c7bc; }
+input:not([type=submit], [type=checkbox]), textarea, select { max-width: 100%; border: 1px solid #91a698; border-radius: 6px; padding: .5em; font: inherit; box-sizing: border-box; }
+.stack { display: grid; gap: 8px; max-width: 440px; }
+.stack input[type=submit] { justify-self: start; margin-top: 10px; }
+.inline-form { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.grid, .rows { list-style: none; padding: 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 18px; margin-top: 24px; }
+.card { overflow: hidden; border: 1px solid #d3e0d4; border-radius: 12px; background: #fff; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.card-copy { padding: 16px; }
+.rows li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 14px 0; border-bottom: 1px solid #ccd9cf; }
+.rows p { margin: 4px 0; }
+.product-detail { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.product-detail img { width: min(100%, 380px); border-radius: 12px; }
+.message { border-radius: 8px; padding: 12px 16px; background: #e0f1e6; }
+.message.alert { background: #fbe7dc; color: #682a17; }
+ul.message { padding-left: 35px; }

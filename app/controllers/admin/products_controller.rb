@@ -1,40 +1,47 @@
-class Admin::ProductsController < ApplicationController
+module Admin
+  class ProductsController < BaseController
+    before_action :find_product, only: [:edit, :update, :destroy]
 
-  def index
-    @products = Product.order(id: :desc).all
-  end
+    def index
+      @products = Product.includes(:category).order(:archived, :name)
+    end
 
-  def new
-    @product = Product.new
-  end
+    def new
+      @product = Product.new
+    end
 
-  def create
-    @product = Product.new(product_params)
+    def create
+      @product = Product.new(product_params)
+      if @product.save
+        redirect_to admin_products_path, notice: "Product added."
+      else
+        render :new, status: :unprocessable_content
+      end
+    end
 
-    if @product.save
-      redirect_to [:admin, :products], notice: 'Product created!'
-    else
-      render :new
+    def edit; end
+
+    def update
+      if @product.update(product_params)
+        redirect_to admin_products_path, notice: "Product updated."
+      else
+        render :edit, status: :unprocessable_content
+      end
+    end
+
+    def destroy
+      @product.update!(archived: true)
+      redirect_to admin_products_path, notice: "Product archived."
+    end
+
+    private
+
+    def find_product
+      @product = Product.find(params[:id])
+    end
+
+    def product_params
+      params.expect(product: [:name, :description, :price_cents, :quantity, :category_id, :image, :archived])
     end
   end
-
-  def destroy
-    @product = Product.find params[:id]
-    @product.destroy
-    redirect_to [:admin, :products], notice: 'Product deleted!'
-  end
-
-  private
-
-  def product_params
-    params.require(:product).permit(
-      :name,
-      :description,
-      :category_id,
-      :quantity,
-      :image,
-      :price
-    )
-  end
-
 end

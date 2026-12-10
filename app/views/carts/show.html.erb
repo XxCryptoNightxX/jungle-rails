@@ -1,52 +1,40 @@
-<section class="cart-show">
-
-  <header class="page-header">
-    <h1>My Cart</h1>
-  </header>
-
-  <div class="panel panel-default items">
-    <table class="table table-bordered">
-      <thead>
-        <tr>
-          <th colspan="2">Product</th>
-          <th>Unit Price</th>
-          <th>Quantity</th>
-          <th>Price</th>
-        </tr>
-      </thead>
-      <tbody>
-        <% enhanced_cart.each do |item| %>
-          <%= render 'item', product: item[:product], quantity: item[:quantity].to_i %>
-        <% end %>
-      </tbody>
-      <tfoot>
-        <tr>
-          <th colspan="4">
-            TOTAL:
-          </th>
-          <th>
-            <%= cart_subtotal_cents / 100.0 %>
-          </th>
-        </tr>
-      </tfoot>
-    </table>
-  </div>
-
-  <div class="row">
-    <div class="col-xs-12">
-      <%= form_tag orders_path do %>
-        <script
-          src="https://checkout.stripe.com/checkout.js" class="stripe-button"
-          data-key="<%= Rails.configuration.stripe[:publishable_key] %>"
-          data-amount="<%= cart_subtotal_cents %>"
-          data-name="Jungle"
-          data-description="Khurram Virani's Jungle Order"
-          data-locale="auto"
-          data-email="kvirani@gmail.com"
-          data-currency="cad">
-        </script>
-      <% end %>
-    </div>
-  </div>
-
-</section>
+<h1>Cart</h1>
+<% if cart.empty? %>
+  <p>Your cart is empty. <%= link_to "Browse products", root_path %></p>
+<% else %>
+  <% total = 0 %>
+  <% checkout_available = true %>
+  <ul class="rows">
+    <% cart.each do |id, quantity| %>
+      <% product = @products[id] %>
+      <li>
+        <div>
+          <strong><%= product&.name || "Unavailable product" %></strong>
+          <p>Quantity <%= quantity %></p>
+          <% if product && !product.archived? && product.quantity >= quantity %>
+            <% total += product.price_cents * quantity %>
+            <p><%= cad(product.price_cents * quantity) %></p>
+          <% else %>
+            <% checkout_available = false %>
+            <p>Update this item before checkout.</p>
+          <% end %>
+        </div>
+        <div class="inline-form">
+          <%= button_to "Remove one", remove_item_cart_path, params: { product_id: id } %>
+          <% if quantity > 1 %>
+            <%= button_to "Remove all", remove_item_cart_path, params: { product_id: id, remove_all: "1" } %>
+          <% end %>
+        </div>
+      </li>
+    <% end %>
+  </ul>
+  <% if checkout_available %>
+    <p><strong>Total <%= cad(total) %></strong></p>
+    <p>Demo checkout. No payment is collected.</p>
+    <% if current_user %>
+      <%= button_to "Place demo order", orders_path %>
+    <% else %>
+      <p><%= link_to "Sign in", new_session_path %> or <%= link_to "create an account", new_account_path %> to check out.</p>
+    <% end %>
+  <% end %>
+<% end %>

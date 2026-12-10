@@ -12,8 +12,6 @@
 /.bundle
 /vendor/bundle
 
-# Ignore db creds / settings
-/config/database.yml
 
 *.rbc
 capybara-*.html

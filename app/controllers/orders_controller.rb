@@ -1,59 +1,27 @@
 class OrdersController < ApplicationController
+  before_action :require_user
 
-  def show
-    @order = Order.find(params[:id])
+  def index
+    @orders = current_user.orders.order(created_at: :desc)
   end
 
   def create
-    charge = perform_stripe_charge
-    order  = create_order(charge)
+    return redirect_to cart_path, alert: "Your cart is empty." if cart.empty?
 
-    if order.valid?
-      empty_cart!
-      redirect_to order, notice: 'Your Order has been placed.'
-    else
-      redirect_to cart_path, flash: { error: order.errors.full_messages.first }
-    end
+    token = session[:checkout_token] ||= SecureRandom.hex(24)
+    order = Order.place!(current_user, cart, token)
+    session.delete(:cart)
+    session.delete(:checkout_token)
+    redirect_to order_path(order), notice: "Demo order placed."
+  rescue Order::InventoryUnavailable => error
+    redirect_to cart_path, alert: error.message
+  rescue ActiveRecord::StatementInvalid => error
+    raise unless error.cause.is_a?(SQLite3::BusyException)
 
-  rescue Stripe::CardError => e
-    redirect_to cart_path, flash: { error: e.message }
+    redirect_to cart_path, alert: "Checkout is busy. Please try again."
   end
 
-  private
-
-  def empty_cart!
-    # empty hash means no products in cart :)
-    update_cart({})
+  def show
+    @order = current_user.orders.includes(line_items: :product).find(params[:id])
   end
-
-  def perform_stripe_charge
-    Stripe::Charge.create(
-      source:      params[:stripeToken],
-      amount:      cart_subtotal_cents,
-      description: "Khurram Virani's Jungle Order",
-      currency:    'cad'
-    )
-  end
-
-  def create_order(stripe_charge)
-    order = Order.new(
-      email: params[:stripeEmail],
-      total_cents: cart_subtotal_cents,
-      stripe_charge_id: stripe_charge.id, # returned by stripe
-    )
-
-    enhanced_cart.each do |entry|
-      product = entry[:product]
-      quantity = entry[:quantity]
-      order.line_items.new(
-        product: product,
-        quantity: quantity,
-        item_price: product.price,
-        total_price: product.price * quantity
-      )
-    end
-    order.save!
-    order
-  end
-
 end

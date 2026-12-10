@@ -1,13 +1,9 @@
-<section class="orders-show">
-
-  <header class="page-header">
-    <h1>Order #<%= @order.id %></h1>
-  </header>
-
-  <div class="order-summary jumbotron">
-    <h4>Thank you for your order!</h4>
-  </div>
-
-  <%= link_to "Continue Shopping", root_path, class: 'btn btn-lg btn-primary' %>
-
-</section>
+<h1>Order #<%= @order.id %></h1>
+<p>Demo order for <%= @order.email %>.</p>
+<ul class="rows">
+  <% @order.line_items.each do |item| %>
+    <li><span><%= item.product.name %> × <%= item.quantity %></span> <span><%= cad(item.total_price_cents) %></span></li>
+  <% end %>
+</ul>
+<p><strong>Total <%= cad(@order.total_cents) %></strong></p>
+<p><%= link_to "View order history", orders_path %></p>

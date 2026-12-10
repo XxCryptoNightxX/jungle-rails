@@ -1,2 +1,6 @@
-<h1>Admin::Dashboard#show</h1>
-<p>Find me in app/views/admin/dashboard/show.html.erb</p>
+<h1>Shop admin</h1>
+<ul class="rows">
+  <li><%= link_to "Manage products", admin_products_path %> <span><%= @product_count %> active</span></li>
+  <li><%= link_to "Manage categories", admin_categories_path %> <span><%= @category_count %> categories</span></li>
+  <li><span>Orders</span> <span><%= @order_count %></span></li>
+</ul>

@@ -1,31 +1,32 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <title>Jungle</title>
-  <%= stylesheet_link_tag    'application', media: 'all', 'data-turbolinks-track' => true %>
-  <%= javascript_include_tag 'application', 'data-turbolinks-track' => true %>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800;1,900&family=Source+Sans+Pro:ital,wght@0,300;0,400;0,600;0,700;0,900;1,300;1,400;1,600;1,700;1,900&display=swap" rel="stylesheet">
+  <title>Jungle Shop</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <%= csrf_meta_tags %>
+  <link rel="stylesheet" href="/jungle.css">
 </head>
 <body>
-
-  <%= render 'layouts/top_nav' %>
-
-  <main class="container">
+  <header class="site-header">
+    <nav class="shell nav" aria-label="Main">
+      <%= link_to "Jungle Shop", root_path, class: "brand" %>
+      <%= link_to "Cart (#{cart.values.sum})", cart_path %>
+      <% if current_user %>
+        <%= link_to "Orders", orders_path %>
+        <%= link_to "Admin", admin_root_path if current_user.admin? %>
+        <%= button_to "Sign out", session_path, method: :delete %>
+      <% else %>
+        <%= link_to "Sign in", new_session_path %>
+        <%= link_to "Create account", new_account_path %>
+      <% end %>
+    </nav>
+  </header>
+  <main class="shell">
+    <% flash.each do |type, message| %>
+      <p class="message <%= type %>" role="<%= type == 'alert' ? 'alert' : 'status' %>"><%= message %></p>
+    <% end %>
     <%= yield %>
   </main>
-
-  <%= yield :end_of_body %>
-
-  <footer class="py-3 my-4">
-    <ul class="nav justify-content-center border-bottom pb-3 mb-3">
-      <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">FAQ</a></li>
-      <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">Help</a></li>
-      <li class="nav-item"><a href="#" class="nav-link px-2 text-muted">About</a></li>
-    </ul>
-    <p class="text-center text-muted">© 2021 Jungle, Inc</p>
-  </footer>
 </body>
 </html>

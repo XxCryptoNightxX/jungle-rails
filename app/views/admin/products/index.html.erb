@@ -1,30 +1,10 @@
-<section class="admin-products-index">
-
-  <header class="page-header">
-    <h1>Admin &raquo; All Products</h1>
-  </header>
-
-  <div class="well">
-    <%= link_to '+ New Product', [:new, :admin, :product], class: 'btn btn-info' %>
-  </div>
-
-  <div class="panel panel-default products">
-
-    <table class="table table-bordered">
-      <thead>
-        <tr>
-          <th colspan="2">Product</th>
-          <th>Category</th>
-          <th>Price</th>
-          <th>Qty Remaining</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        <%= render @products %>
-      </tbody>
-    </table>
-
-  </div>
-
-</section>
+<h1>Products</h1>
+<p><%= link_to "Add product", new_admin_product_path %></p>
+<ul class="rows">
+  <% @products.each do |product| %>
+    <li>
+      <span><%= link_to product.name, edit_admin_product_path(product) %> · <%= product.category&.name %> · <%= product.archived? ? "Archived" : "#{product.quantity} in stock" %></span>
+      <%= button_to "Archive", admin_product_path(product), method: :delete unless product.archived? %>
+    </li>
+  <% end %>
+</ul>
