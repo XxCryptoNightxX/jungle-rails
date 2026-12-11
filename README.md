@@ -18,7 +18,7 @@ ruby bin/rails db:prepare
 ruby bin/rails server -u webrick -b 127.0.0.1 -p 3005
 ```
 
-Open [Jungle](http://127.0.0.1:3005/). Browse the seeded catalog, add products to your cart, and create an account to place a demo order. The order history and receipts are private to the account. SQLite data lives in `storage/`.
+Open [Jungle](http://127.0.0.1:3005/). Browse 18 sample products across Plants, Furniture, Electronics, and Apparel. Create an account to place a demo order and view its receipt. If you already have a database, run `ruby bin/rails db:seed` to add the catalog items while keeping existing stock counts and orders. SQLite data lives in `storage/`.
 
 ## Build it step by step
 
@@ -57,3 +57,23 @@ ruby bin/rails test
 ```
 
 The integration suite covers browsing, authentication, demo checkout, duplicate submissions, inventory rollback, private receipts, administrator access, and signed Stripe test events.
+
+## Product photos
+
+The added products are fictional. The [Unsplash License](https://unsplash.com/license) covers these illustrative photos, which are served with the storefront.
+
+| Product | Photo credit |
+| --- | --- |
+| Variegated Snake Plant | [Tuccera LLC](https://unsplash.com/photos/a-potted-snake-plant-with-variegated-leaves-ZSdqbzJzgc8) |
+| Terracotta Monstera | [Febri Adiawarja](https://unsplash.com/photos/monstera-plant-in-a-terracotta-pot-against-orange-wall-TSKYvXf1d4M) |
+| Tabletop Succulent Garden | [Huy Phan](https://unsplash.com/photos/a-succulent-plant-with-ferns-in-a-white-pot-fkfiIdYUJDM) |
+| Windowsill Planter Set | [Bonnie Kittle](https://unsplash.com/photos/assorted-potted-indoor-plants-on-table-fOZ9dh8qpVw) |
+| Woven Reading Chair | [Valentin Lacoste](https://unsplash.com/photos/a-wicker-chair-with-decorative-pillows-indoors-TYkgm3OOmzE) |
+| Arched Side Table | [Sebastian Morelli-Peyton](https://unsplash.com/photos/wooden-side-table-with-arched-cutout-and-plants-efhBw_BRimk) |
+| Wooden Plant Stand | [Trương Tuyết Ly](https://unsplash.com/photos/wooden-stool-placed-by-a-dark-blue-wall-pD4DhKrmJ88) |
+| Studio Headphones | [Sam Grozyan](https://unsplash.com/photos/black-wireless-headphones-on-white-desk-P7KF3cTRKcE) |
+| Compact Desk Keyboard | [Alex de Koning](https://unsplash.com/photos/white-mechanical-keyboard-with-a-wooden-base-S7ZwwEZvTEg) |
+| Portable Desk Speaker | [ERIK SETH](https://unsplash.com/photos/a-speaker-sitting-on-top-of-a-table-next-to-a-glass-soTR-_4EypI) |
+| Canvas Market Tote | [JIN Qin](https://unsplash.com/photos/a-canvas-tote-bag-hangs-on-a-pole-WR4Ev2iSMt4) |
+| Cloud Knit Pullover | [Yuliia Pakhomova](https://unsplash.com/photos/a-cream-colored-knitted-sweater-hanging-indoors-k8ZHLmyZvvo) |
+| Ribbed Beanie | [Giulia Bertelli](https://unsplash.com/photos/gray-beanie-hat-NZ83iHvAFIk) |

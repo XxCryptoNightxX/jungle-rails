@@ -12,6 +12,28 @@ class ShopTest < ActionDispatch::IntegrationTest
                                    quantity: 3, price_cents: 3299)
   end
 
+  test "the expanded catalog seeds once and serves its photos" do
+    seed_path = Rails.root.join("db/seeds.rb")
+    load seed_path
+    collection = Product.where("image LIKE ?", "catalog-%")
+    assert_equal 13, collection.count
+    categories = collection.joins(:category).distinct.order("categories.name").pluck("categories.name")
+    assert_equal ["Apparel", "Electronics", "Furniture", "Plants"], categories
+
+    product = collection.find_by!(name: "Terracotta Monstera")
+    product.update!(quantity: 1)
+    assert_no_difference "Product.count" do
+      load seed_path
+    end
+    assert_equal 1, product.reload.quantity
+
+    collection.pluck(:image).each do |image|
+      get catalog_image_path(image)
+      assert_response :success
+      assert_equal "image/jpeg", response.media_type
+    end
+  end
+
   test "browse, sign up with a cart, buy, and view a private receipt" do
     get products_path(category: @plants.id)
     assert_response :success

@@ -16,7 +16,7 @@ input:not([type=submit], [type=checkbox]), textarea, select { max-width: 100%; b
 .stack input[type=submit] { justify-self: start; margin-top: 10px; }
 .inline-form { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
 .grid, .rows { list-style: none; padding: 0; }
-.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 18px; margin-top: 24px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 18px; margin-top: 24px; }
 .card { overflow: hidden; border: 1px solid #d3e0d4; border-radius: 12px; background: #fff; }
 .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 .card-copy { padding: 16px; }
