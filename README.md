@@ -1,5 +1,7 @@
 # Jungle
 
+![Ruby](https://img.shields.io/badge/Ruby-A91F24?style=flat-square&logo=ruby&logoColor=white) ![Rails](https://img.shields.io/badge/Rails-B11534?style=flat-square&logo=rubyonrails&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-165A77?style=flat-square&logo=sqlite&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-5144BD?style=flat-square&logo=stripe&logoColor=white)
+
 A [Lighthouse Labs Rails storefront](https://github.com/lighthouse-labs/jungle-rails#readme) with a product catalog, category filters, persistent orders and inventory, and an administrator dashboard. The default demo works with SQLite. The course setup uses PostgreSQL and Stripe test mode.
 
 ## Run locally
