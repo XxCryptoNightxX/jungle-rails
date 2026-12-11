@@ -2,6 +2,10 @@
 
 A [Lighthouse Labs Rails storefront](https://github.com/lighthouse-labs/jungle-rails#readme) with a product catalog, category filters, persistent orders and inventory, and an administrator dashboard. The default demo works with SQLite. The course setup uses PostgreSQL and Stripe test mode.
 
+![Jungle Rails storefront with seeded products, prices, and categories](docs/project-preview.jpg)
+
+[Run locally](#run-locally) · [Build it step by step](#build-it-step-by-step) · [Course setup](#course-setup) · [Tests](#tests)
+
 ## Run locally
 
 Use Ruby 3.4 or newer and Bundler. On Windows, install RubyInstaller with Devkit so Bundler can build native extensions.
@@ -13,6 +17,18 @@ ruby bin/rails server -u webrick -b 127.0.0.1 -p 3005
 ```
 
 Open [Jungle](http://127.0.0.1:3005/). Browse the seeded catalog, add products to your cart, and create an account to place a demo order. The order history and receipts are private to the account. SQLite data lives in `storage/`.
+
+## Build it step by step
+
+1. **Trace the catalog.** Start with [routes](config/routes.rb) and follow the home page into the [products controller](app/controllers/products_controller.rb) and [product view](app/views/products/index.html.erb). Run the seed and verify a known product appears under its category.
+2. **Add a cart.** Use [the cart controller](app/controllers/carts_controller.rb) and [cart view](app/views/carts/show.html.erb) to store quantities in the session. Add the same product twice, then remove it. Confirm totals and quantities change together.
+3. **Add accounts and private order history.** Connect [registration](app/controllers/accounts_controller.rb) and [sign-in](app/controllers/sessions_controller.rb). Only the account that owns an order should be able to read its receipt.
+4. **Make inventory follow the order.** In [the order controller](app/controllers/orders_controller.rb), recheck availability when converting the cart into line items. Snapshot the price for the receipt and keep inventory changes inside the order transaction. Attempt to buy more than the available stock and verify the order is rejected.
+5. **Complete checkout.** Try the local demo checkout first. Then use [the test checkout service](app/services/test_checkout.rb) and the Stripe setup below. Verify that a signed completion updates the order and that cancellation or expiry releases its reservation.
+6. **Build the admin views.** Use the [admin controllers](app/controllers/admin) to manage inventory, prices, availability, and categories. Sign in with a regular account and confirm its navigation cannot open the admin features.
+
+> [!TIP]
+> Start with one seeded product and trace it from the catalog to the receipt. Its order price should stay the same after you change the product price in Admin.
 
 ## Course setup
 
