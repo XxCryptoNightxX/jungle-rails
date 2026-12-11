@@ -60,10 +60,11 @@ The integration suite covers browsing, authentication, demo checkout, duplicate 
 
 ## Product photos
 
-The added products are fictional. The [Unsplash License](https://unsplash.com/license) covers these illustrative photos, which are served with the storefront.
+The sample products are fictional. The [Unsplash License](https://unsplash.com/license) covers these illustrative photos, which are served with the storefront.
 
 | Product | Photo credit |
 | --- | --- |
+| Accent chair | [Alef Morais](https://unsplash.com/photos/mid-century-armchair-and-side-table-fTOPZO66wAs/) |
 | Variegated Snake Plant | [Tuccera LLC](https://unsplash.com/photos/a-potted-snake-plant-with-variegated-leaves-ZSdqbzJzgc8) |
 | Terracotta Monstera | [Febri Adiawarja](https://unsplash.com/photos/monstera-plant-in-a-terracotta-pot-against-orange-wall-TSKYvXf1d4M) |
 | Tabletop Succulent Garden | [Huy Phan](https://unsplash.com/photos/a-succulent-plant-with-ferns-in-a-white-pot-fkfiIdYUJDM) |

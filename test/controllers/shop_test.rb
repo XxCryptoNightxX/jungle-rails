@@ -44,6 +44,7 @@ class ShopTest < ActionDispatch::IntegrationTest
     assert_equal "image/jpeg", response.media_type
     get product_path(@product)
     assert_response :success
+    assert_select "article strong", text: "$18.99 CAD"
 
     2.times { post add_item_cart_path, params: { product_id: @product.id } }
     post remove_item_cart_path, params: { product_id: @product.id }
