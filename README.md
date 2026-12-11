@@ -8,6 +8,12 @@ Browse products by category, fill a cart, and place a demo order. The admin dash
 
 [Run locally](#run-locally) · [Build it step by step](#build-it-step-by-step) · [Course setup](#course-setup) · [Tests](#tests)
 
+## Case study
+
+[![Open the live Jungle Rails demo. Filter to plants, add a houseplant, and place a demo order.](docs/jungle-walkthrough.gif)](https://xxcryptonightxx.github.io/XxCryptoNightxX/jungle/)
+
+I extended the Rails storefront from a seed catalog into a shopping flow with categories, a cart, and order history. The browser demo checks available inventory at checkout, records the order total, and updates the remaining stock. Visitors can complete the flow without entering payment details.
+
 ## Run locally
 
 Use Ruby 3.4 or newer and Bundler. On Windows, install RubyInstaller with Devkit so Bundler can build native extensions.
