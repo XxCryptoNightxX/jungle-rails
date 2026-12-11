@@ -58,11 +58,7 @@ GEM
     loofah (2.25.3)
       crass (~> 1.0.2)
       nokogiri (>= 1.19.5)
-    mini_portile2 (2.8.9)
     minitest (5.27.0)
-    nokogiri (1.19.7)
-      mini_portile2 (~> 2.8.2)
-      racc (~> 1.4)
     nokogiri (1.19.7-aarch64-linux-gnu)
       racc (~> 1.4)
     nokogiri (1.19.7-arm64-darwin)
@@ -73,6 +69,11 @@ GEM
       racc (~> 1.4)
     nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
+    pg (1.7.1-aarch64-linux)
+    pg (1.7.1-arm64-darwin)
+    pg (1.7.1-x64-mingw-ucrt)
+    pg (1.7.1-x86_64-darwin)
+    pg (1.7.1-x86_64-linux)
     pp (0.6.4)
       prettyprint
     prettyprint (0.2.1)
@@ -120,13 +121,14 @@ GEM
     reline (0.7.0)
       io-console (~> 0.5)
     securerandom (0.4.1)
-    sqlite3 (2.10.2)
-      mini_portile2 (~> 2.8.0)
     sqlite3 (2.10.2-aarch64-linux-gnu)
     sqlite3 (2.10.2-arm64-darwin)
     sqlite3 (2.10.2-x64-mingw-ucrt)
     sqlite3 (2.10.2-x86_64-darwin)
     sqlite3 (2.10.2-x86_64-linux-gnu)
+    stripe (21.1.0)
+      bigdecimal
+      logger
     thor (1.5.0)
     timeout (0.6.1)
     tsort (0.2.0)
@@ -142,7 +144,6 @@ GEM
 PLATFORMS
   aarch64-linux-gnu
   arm64-darwin
-  ruby
   x64-mingw-ucrt
   x86_64-darwin
   x86_64-linux-gnu
@@ -152,9 +153,11 @@ DEPENDENCIES
   actionview (= 8.1.4.1)
   activerecord (= 8.1.4.1)
   minitest (~> 5.25)
+  pg (~> 1.6)
   rackup (= 2.3.1)
   railties (= 8.1.4.1)
   sqlite3 (= 2.10.2)
+  stripe (~> 21.1)
   tzinfo-data
   webrick (= 1.9.2)
 

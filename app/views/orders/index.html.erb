@@ -4,7 +4,7 @@
 <% else %>
   <ul class="rows">
     <% @orders.each do |order| %>
-      <li><%= link_to "Order ##{order.id}", order_path(order) %> <%= cad(order.total_cents) %></li>
+      <li><%= link_to "Order ##{order.id}", order_path(order) %> <span><%= order.payment_label %> · <%= cad(order.total_cents) %></span></li>
     <% end %>
   </ul>
 <% end %>

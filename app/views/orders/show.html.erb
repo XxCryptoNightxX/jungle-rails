@@ -1,9 +1,15 @@
 <h1>Order #<%= @order.id %></h1>
-<p>Demo order for <%= @order.email %>.</p>
+<p><%= @order.payment_label %> for <%= @order.email %>.</p>
 <ul class="rows">
   <% @order.line_items.each do |item| %>
     <li><span><%= item.product.name %> × <%= item.quantity %></span> <span><%= cad(item.total_price_cents) %></span></li>
   <% end %>
 </ul>
 <p><strong>Total <%= cad(@order.total_cents) %></strong></p>
+<% if @order.payment_state == "pending" && stripe_test_checkout? %>
+  <div class="inline-form">
+    <%= button_to "Continue to Stripe test checkout", order_test_checkout_path(@order) %>
+    <%= button_to "Cancel test order", cancel_order_test_checkout_path(@order) %>
+  </div>
+<% end %>
 <p><%= link_to "View order history", orders_path %></p>

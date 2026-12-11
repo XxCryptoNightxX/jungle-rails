@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_10_000100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_11_000100) do
   create_table "categories", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
@@ -37,7 +37,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_10_000100) do
     t.string "email"
     t.integer "user_id"
     t.string "checkout_token"
+    t.string "payment_state", default: "demo", null: false
+    t.string "stripe_session_id"
     t.index ["checkout_token"], name: "index_orders_on_checkout_token", unique: true
+    t.index ["stripe_session_id"], name: "index_orders_on_stripe_session_id", unique: true
     t.index ["user_id"], name: "index_orders_on_user_id"
   end
 

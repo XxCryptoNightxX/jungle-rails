@@ -1,5 +1,5 @@
 class ApplicationController < ActionController::Base
-  helper_method :current_user, :cart
+  helper_method :current_user, :cart, :stripe_test_checkout?
 
   private
 
@@ -9,6 +9,10 @@ class ApplicationController < ActionController::Base
 
   def cart
     session[:cart] ||= {}
+  end
+
+  def stripe_test_checkout?
+    TestCheckout.enabled?
   end
 
   def require_user

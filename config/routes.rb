@@ -8,6 +8,9 @@ Rails.application.routes.draw do
     post :remove_item
   end
   resources :orders, only: [:index, :create, :show]
+  post "/orders/:id/test-checkout", to: "test_payments#create", as: :order_test_checkout
+  post "/orders/:id/test-checkout/cancel", to: "test_payments#destroy", as: :cancel_order_test_checkout
+  post "/stripe/webhook", to: "stripe_webhooks#create"
   resource :account, only: [:new, :create]
   resource :session, only: [:new, :create, :destroy]
   namespace :admin do

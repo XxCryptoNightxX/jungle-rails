@@ -4,12 +4,20 @@ default: &default
   timeout: 5000
 
 development:
+<% if ENV["JUNGLE_DATABASE_URL"].present? %>
+  url: <%= ENV.fetch("JUNGLE_DATABASE_URL").to_json %>
+<% else %>
   <<: *default
   database: storage/development.sqlite3
+<% end %>
 
 test:
+<% if ENV["JUNGLE_TEST_DATABASE_URL"].present? %>
+  url: <%= ENV.fetch("JUNGLE_TEST_DATABASE_URL").to_json %>
+<% else %>
   <<: *default
   database: storage/test.sqlite3
+<% end %>
 
 production:
   <<: *default

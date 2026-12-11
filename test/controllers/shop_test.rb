@@ -4,8 +4,8 @@ class ShopTest < ActionDispatch::IntegrationTest
   PASSWORD = "test passphrase twelve"
 
   setup do
-    @plants = Category.create!(name: "Plants")
-    @desk = Category.create!(name: "Desk")
+    @plants = Category.create!(name: "Test plants")
+    @desk = Category.create!(name: "Test desk")
     @product = @plants.products.create!(name: "Fern", description: "A small fern.",
                                        image: "plante_1.jpg", quantity: 2, price_cents: 1899)
     @other = @desk.products.create!(name: "Lamp", description: "A desk lamp.",

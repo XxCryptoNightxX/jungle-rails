@@ -30,9 +30,9 @@
   </ul>
   <% if checkout_available %>
     <p><strong>Total <%= cad(total) %></strong></p>
-    <p>Demo checkout. No payment is collected.</p>
+    <p><%= stripe_test_checkout? ? "Stripe test mode. Use test card details only." : "Demo checkout. No payment is collected." %></p>
     <% if current_user %>
-      <%= button_to "Place demo order", orders_path %>
+      <%= button_to(stripe_test_checkout? ? "Review test order" : "Place demo order", orders_path) %>
     <% else %>
       <p><%= link_to "Sign in", new_session_path %> or <%= link_to "create an account", new_account_path %> to check out.</p>
     <% end %>
