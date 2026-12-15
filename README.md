@@ -1,5 +1,23 @@
 # Jungle
 
+<!-- modernized-demo:start -->
+## Try the modernized live demo
+
+[**Open Jungle Rails →**](https://xxcryptonightxx.github.io/XxCryptoNightxX/jungle/) · [All eight demos](https://xxcryptonightxx.github.io/XxCryptoNightxX/) · [Demo source branch](https://github.com/XxCryptoNightxX/jungle-rails/tree/master)
+
+A warmer storefront with a searchable catalog, product sorting, and a dedicated shopping bag.
+
+- Browse 18 sample products; filter categories and sort by name or price.
+- Adjust bag quantities with stock limits and updated totals.
+- Place a demo order, view order history, and see remaining inventory change.
+
+**Try it:** Search for “Houseplant”, add two to your bag, and place a sample order.
+
+Checkout is a local simulation. No payment is taken, no order is sent, and no delivery is arranged.
+
+The live edition includes the portfolio’s responsive styling and project switcher. These additions are applied by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos); a source-only local checkout may look different. The existing setup guide below covers the source application.
+<!-- modernized-demo:end -->
+
 ![Ruby](https://img.shields.io/badge/Ruby-A91F24?style=flat-square&logo=ruby&logoColor=white) ![Rails](https://img.shields.io/badge/Rails-B11534?style=flat-square&logo=rubyonrails&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-165A77?style=flat-square&logo=sqlite&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-5144BD?style=flat-square&logo=stripe&logoColor=white)
 
 Browse products by category, fill a cart, and place a demo order. The admin dashboard manages products, categories, and stock. [Lighthouse Labs course project](https://github.com/lighthouse-labs/jungle-rails#readme)
