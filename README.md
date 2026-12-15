@@ -16,6 +16,21 @@ A warmer storefront with a searchable catalog, product sorting, and a dedicated 
 Checkout is a local simulation. No payment is taken, no order is sent, and no delivery is arranged.
 
 The live edition includes the portfolio’s responsive styling and project switcher. These additions are applied by the [portfolio build](https://github.com/XxCryptoNightxX/XxCryptoNightxX/tree/main/demos); a source-only local checkout may look different. The existing setup guide below covers the source application.
+<!-- modernized-screenshots:start -->
+### Modernized demo screenshots
+
+Captured from the live portfolio demo in December 2026 using sample/demo data. Click an image to open the app.
+
+<a href="https://xxcryptonightxx.github.io/XxCryptoNightxX/jungle/"><img src="docs/modernized-demo-desktop.jpg" width="960" alt="Jungle desktop product cards, stock, prices, and shopping bag"></a>
+
+<details>
+<summary>See the mobile layout</summary>
+
+<a href="https://xxcryptonightxx.github.io/XxCryptoNightxX/jungle/"><img src="docs/modernized-demo-mobile.jpg" width="320" alt="Jungle mobile product catalog with touch-friendly Add to cart controls"></a>
+
+</details>
+<!-- modernized-screenshots:end -->
+
 <!-- modernized-demo:end -->
 
 ![Ruby](https://img.shields.io/badge/Ruby-A91F24?style=flat-square&logo=ruby&logoColor=white) ![Rails](https://img.shields.io/badge/Rails-B11534?style=flat-square&logo=rubyonrails&logoColor=white) ![SQLite](https://img.shields.io/badge/SQLite-165A77?style=flat-square&logo=sqlite&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=flat-square&logo=postgresql&logoColor=white) ![Stripe](https://img.shields.io/badge/Stripe-5144BD?style=flat-square&logo=stripe&logoColor=white)
