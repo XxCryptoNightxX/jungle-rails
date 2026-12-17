@@ -42,6 +42,11 @@ class ShopTest < ActionDispatch::IntegrationTest
     get catalog_image_path(@product.image)
     assert_response :success
     assert_equal "image/jpeg", response.media_type
+    etag = response.headers.fetch("ETag")
+    get catalog_image_path(@product.image), headers: { "If-None-Match" => etag }
+    assert_response :not_modified
+    assert_empty response.body
+
     get product_path(@product)
     assert_response :success
     assert_select "article strong", text: "$18.99 CAD"

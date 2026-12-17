@@ -16,6 +16,9 @@ class ProductsController < ApplicationController
     path = Rails.root.join("db", "seed_assets", name)
     return head :not_found unless path.file?
 
+    file = path.stat
+    return unless stale?(etag: [name, file.size, file.mtime], last_modified: file.mtime, public: true)
+
     send_file path, type: name.end_with?(".png") ? "image/png" : "image/jpeg", disposition: "inline"
   end
 end
