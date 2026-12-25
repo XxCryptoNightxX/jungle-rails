@@ -1,5 +1,9 @@
 # Jungle
 
+The Rails storefront now combines category filtering with a literal, case-insensitive product-name search and name/price sorting. Search text is bound as data, LIKE wildcards are escaped, and sort clauses come only from a fixed allowlist. The separate portfolio demo keeps its existing equivalent controls.
+
+`bundle exec rails test` includes catalog filter regressions. The explicit `review/catalog-search-sort` branch workflow prepares only the SQLite test database and blocks outbound HTTP during tests; payment-flow tests use local stubs and fixture signatures, never a payment service.
+
 <!-- modernized-demo:start -->
 ## Try the modernized live demo
 
