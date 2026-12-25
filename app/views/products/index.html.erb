@@ -1,8 +1,13 @@
 <h1><%= @category&.name || "Shop the collection" %></h1>
 <%= form_with url: products_path, method: :get, class: "inline-form" do |form| %>
+  <%= form.label :q, "Search products" %>
+  <%= form.search_field :q, value: @query, maxlength: 120, placeholder: "Search by name" %>
   <%= form.label :category, "Category" %>
   <%= form.select :category, options_from_collection_for_select(@categories, :id, :name, @category&.id), include_blank: "All categories" %>
-  <%= form.submit "Filter" %>
+  <%= form.label :sort, "Sort products" %>
+  <%= form.select :sort, options_for_select([["Name", "name"], ["Price: low to high", "low"], ["Price: high to low", "high"]], @sort) %>
+  <%= form.submit "Apply filters" %>
+  <%= link_to "Clear filters", products_path %>
 <% end %>
 <% if @products.any? %>
   <ul class="grid">
@@ -11,5 +16,5 @@
     <% end %>
   </ul>
 <% else %>
-  <p>There are no products in this category yet.</p>
+  <p>No products match these filters.</p>
 <% end %>
